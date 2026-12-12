@@ -2314,6 +2314,7 @@ function draw() {
   const fileTimeline = usesTrack();
   const shadowVisible = !warmup && showsShadow();
   const timedMatch = shadowVisible && matchTiming;
+  const centerMic = mode === "mic" && !warmup && !shadowVisible;
   syncMatchStatus(timedMatch);
   const currentTime = fileTimeline ? audio.currentTime : liveTime;
   const warmupTime = warmup ? warmup.graphStart + warmup.position : null;
@@ -2329,7 +2330,8 @@ function draw() {
   const matchStart = shadowAudioStart === null ? matchEnd : clamp(matchPosition - span * .35, 0, matchEnd);
   const start = fileTimeline ? clamp(viewStart ?? followStart, 0, maxStart) :
     timedMatch ? matchStart : warmup ?
-      Math.max(warmup.graphStart, warmupTime - span * .35) : Math.max(liveOrigin, currentTime - span);
+      Math.max(warmup.graphStart, warmupTime - span * .35) :
+      centerMic ? currentTime - span / 2 : Math.max(liveOrigin, currentTime - span);
   const end = start + span;
   const left = 50, right = width - 19, top = 15, bottom = height - 31;
   const [low, high] = pitchRange;
@@ -2377,7 +2379,8 @@ function draw() {
   const targetTick = span / Math.max(3, Math.floor((right - left) / 90));
   const tick = [0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 15, 30, 60, 120, 300, 600, 1200, 3600].find(value => value >= targetTick) || 7200;
   const timeBase = warmup?.graphStart ?? 0;
-  for (let index = Math.ceil((start - timeBase) / tick); index * tick + timeBase <= end; index++) {
+  const firstTick = centerMic ? Math.max(start, liveOrigin) : start;
+  for (let index = Math.ceil((firstTick - timeBase) / tick); index * tick + timeBase <= end; index++) {
     const t = Number((index * tick).toFixed(2));
     const position = x(t + timeBase);
     paint.fillStyle = "#2b3d54";
