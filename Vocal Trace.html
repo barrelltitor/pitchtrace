@@ -277,6 +277,127 @@ dialog h2 { color: var(--heading); margin: 0 0 .95rem; font-size: 1.32rem; lette
   #legend { width: 100%; order: 2; padding-left: .06rem; }
   .tuner-options label { flex-basis: 8rem; }
 }
+
+#lesson-info a { color:var(--accent); }
+#steps { display:grid; gap:.3rem; }
+#steps button { text-align:left; font-size:.81rem; white-space:normal; }
+#steps button[aria-current] { color:#bdf7df; background:#193334; border-color:#64cfab; }
+#steps:empty {display:none}
+#loop-info {font: .8rem var(--mono); color:var(--accent)}
+#coach { grid-column:1/-1; display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; }
+#coach strong { flex:1 1 7rem; color:#f3c680; font-size:.86rem }
+#coach button { font-size:.78rem; padding:.32rem .55rem }
+#coach[data-sing] strong {color:var(--accent)}
+#steps small {display:block; color:var(--muted); font-weight:400; margin-top:.14rem}
+@media(max-width:899px) { .workspace:has(#warmup-panel:not([hidden])) .display:has(#coach:not([hidden])) {min-height:clamp(35rem,76dvh,46rem)} }
+#practice-now {grid-column:1/-1; color:var(--accent); font-size:.84rem}
+/* Compact practice and review controls */
+:root {--panel:#141d29;--surface:#1b2736;--edge:#29394a;--accent:#87e8cb}
+body {background:#0d141e}
+main {padding:0 clamp(10px,1.7vw,28px) 14px}
+.appbar {min-height:60px;gap:.45rem;padding-block:.55rem}
+.brand-mark {width:58px;height:auto}
+.app-version {display:none}
+button,select,.utility-menu summary {min-height:32px;font-size:.81rem;padding:.38rem .62rem}
+#mic-toggle,#mic-pause {min-inline-size:0}
+.toolbar {min-height:52px;padding:.44rem .8rem}
+.graph-actions button:disabled,#mic-pause:disabled {display:none}
+.display,#warmup-panel {border-radius:11px;box-shadow:none}
+.workspace:has(#warmup-panel:not([hidden])) {grid-template-columns:minmax(0,1fr) clamp(292px,24vw,354px);gap:10px}
+#warmup-panel {padding:14px;scrollbar-width:thin}
+#warmup-panel h2 {margin:0;font-size:1rem}
+#warmup-form {gap:.48rem .6rem}
+#warmup-form label {gap:.18rem}
+#warmup-form select {font-size:.8rem}
+#steps {gap:0;max-height:176px;overflow:auto;scrollbar-width:thin;border-left:2px solid var(--edge)}
+#steps button {border:0;border-radius:0 6px 6px 0;background:transparent;padding:.34rem .5rem;font-size:.8rem}
+#steps button:hover {background:#213042}
+#steps button[aria-current] {background:#193735;color:var(--accent)}
+#steps small {font-size:.71rem}
+#steps:empty {display:none}
+.row {display:flex;align-items:center;justify-content:space-between;gap:.45rem;min-width:0}
+#warmup-panel>.row {margin-bottom:.55rem}
+#capture-settings {font-size:.78rem;color:var(--muted);flex-wrap:wrap;margin:.6rem 0}
+#capture-settings input {accent-color:var(--accent);vertical-align:middle}
+#last-review,#related,#review-latest {color:var(--accent);font-size:.78rem}
+#last-review {background:transparent;padding:0;border:0;min-height:22px}
+#record-light {font-size:.76rem;color:#ffc1ba;white-space:nowrap}
+#record-light::before {content:"";display:inline-block;width:7px;height:7px;background:#ff8c82;border-radius:50%;margin-right:5px}
+#review-notice {color:var(--muted);font-size:.79rem}
+#review-latest {padding:.25rem .55rem;min-height:26px}
+#review-panel {padding:.48rem .8rem;flex-wrap:wrap;border-top:1px solid var(--edge);background:#101a25}
+#review-round {flex:1;min-width:110px;max-width:100%}
+#review-delta {font: .82rem var(--mono);color:var(--playhead)}
+#review-stats {font-size:.77rem;color:var(--muted)}
+#review-panel~.transport:has(#review-notice:not([hidden])) {row-gap:.3rem}
+#sound-settings {margin-top:.7rem;border-top:1px solid var(--edge);padding:.62rem 0}
+#sound-settings summary {font-size:.81rem;color:var(--muted);cursor:pointer}
+#sound-settings .warmup-volume {border:0;margin:0;padding-top:.45rem}
+#library {width:min(660px,95vw);padding:1rem}
+#library h2 {margin:0;font-size:1.15rem}
+#library input {min-width:0;width:100%;margin:.8rem 0 .55rem;color:inherit;background:#101823;border:1px solid var(--edge);border-radius:7px;padding:.58rem}
+#library .filters {justify-content:start}
+#library .filters button {overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#library .filters button:first-child {flex-shrink:0}
+#library button[aria-pressed=true],#recording-list article button:first-of-type {background:#183936;border-color:#376b60;color:var(--accent)}
+#recording-list {margin-top:.7rem;max-height:54dvh;overflow:auto;font-size:.86rem}
+#recording-list article {display:flex;gap:.35rem;align-items:center;border-top:1px solid var(--edge);padding:.7rem 0}
+#recording-list article div {flex:1;min-width:0;overflow-wrap:anywhere}
+#recording-list small,#library-note {display:block;color:var(--muted);margin:.22rem 0 0;font-size:.76rem}
+#recording-list article button:last-child {color:#efb9b3;background:none;border-color:transparent}
+#library-note {margin-top:.8rem}
+main:has(#warmup-panel:not([hidden])) .graph-actions #record[aria-pressed=false]:disabled {display:none}
+@media(max-width:899px){
+  .workspace:has(#warmup-panel:not([hidden])) {grid-template-columns:minmax(0,1fr)}
+  .appbar {flex-wrap:wrap}
+  #warmup-panel {padding:12px}
+  .display:has(#review-panel:not([hidden])) {min-height:515px}
+  main:has(#review-panel:not([hidden])) {min-height:685px}
+}
+@media(max-width:630px){
+  .app-actions {grid-template-columns:repeat(4,minmax(0,1fr));gap:.3rem}
+  .app-actions button {font-size:.76rem;padding:.32rem .15rem}
+  .mic-actions {display:flex}
+  .mic-actions button {flex:1}
+  .brand {gap:.38rem}
+  .brand h1 {font-size:1.12rem}
+  .brand-mark {width:46px}
+  #recording-list article {flex-wrap:wrap}
+  #recording-list article div {flex-basis:100%}
+  #review-stats {width:auto}
+  #review-panel {gap:.33rem;padding:.45rem}
+  #review-round {width:100%;flex-basis:100%}
+  .graph-actions {gap:.25rem}
+  #detail {font-size:.71rem}
+  .toolbar {gap:.4rem}
+  #record-light {font-size:.71rem}
+}
+main[data-review] #review-panel {background:#121c29}
+#practice-again {color:var(--accent);border-color:#376b60;background:#183936}
+#practice-again:hover {background:#244840}
+main[data-review] #review-stats {color:var(--accent);white-space:nowrap}
+main[data-review] #review-delta {min-width:5rem;font-size:.76rem}
+main[data-review] #review-round {max-width:42rem}
+main[data-review] #review-latest {display:none}
+main[data-review] .transport {padding:.4rem .8rem}
+#recordings::before {content:"";display:inline-block;width:.58rem;height:.55rem;margin-right:.42rem;background:linear-gradient(to right,currentColor 0 15%,transparent 15% 28%,currentColor 28% 43%,transparent 43% 56%,currentColor 56% 71%,transparent 71% 84%,currentColor 84%);clip-path:polygon(0 28%,22% 28%,22% 0,50% 0,50% 18%,75% 18%,75% 35%,100% 35%,100% 65%,75% 65%,75% 82%,50% 82%,50% 100%,22% 100%,22% 72%,0 72%)}
+#recording-list article strong {font-weight:600}
+#review-panel select {width:auto}
+#record-light {font-variant-numeric:tabular-nums}
+@media(max-width:630px){
+  #recordings::before {display:none}
+  main[data-review] #review-round {width:100%;flex:1 0 100%}
+  main[data-review] #review-panel {padding:.45rem .63rem}
+  main[data-review] .file-transport {gap:.4rem}
+  main[data-review] .toolbar {gap:.36rem}
+  main[data-review] #download-trace {display:none}
+  main[data-review] .readout {gap:.35rem}
+  main[data-review] #detail {display:none}
+  #review-stats {font-size:.73rem}
+  #review-panel button {font-size:.74rem;flex:1 1 43%}
+  #review-panel #review-stats {text-align:right;flex:1 0 52%}
+  .app-actions button {font-size:clamp(.65rem,3vw,.78rem)}
+}
 </style>
 </head>
 <body>
@@ -285,7 +406,7 @@ dialog h2 { color: var(--heading); margin: 0 0 .95rem; font-size: 1.32rem; lette
     <div class="brand">
       <img class="brand-mark" src="data:image/png;base64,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" width="80" height="40" alt="">
       <h1>PitchTrace</h1>
-      <small class="app-version">v1.5.1</small>
+      <small class="app-version">v1.6 preview 4</small>
     </div>
     <div class="app-actions">
       <div class="mic-actions" role="group" aria-label="Microphone">
@@ -296,6 +417,7 @@ dialog h2 { color: var(--heading); margin: 0 0 .95rem; font-size: 1.32rem; lette
       <input id="file-picker" type="file" accept="audio/*,.wav,.mp3,.flac,.ogg,.opus,.m4a,.webm" aria-label="Choose audio to analyze" hidden>
       <input id="shadow-file" type="file" accept=".json,application/json,audio/*,.wav,.mp3,.flac,.ogg,.opus,.m4a,.webm" aria-label="Choose a shadow file" hidden>
       <button id="warmups" type="button" aria-expanded="false" aria-controls="warmup-panel">Warmups</button>
+      <button id="recordings" type="button" aria-haspopup="dialog">Recordings</button>
       <button id="tuner-toggle" type="button" aria-pressed="false" aria-controls="tuner">Tuner</button>
     </div>
     <details class="utility-menu" id="trace-menu">
@@ -311,6 +433,7 @@ dialog h2 { color: var(--heading); margin: 0 0 .95rem; font-size: 1.32rem; lette
   <section class="display" aria-label="Pitch workspace">
     <div class="toolbar" id="trace-toolbar">
       <div class="readout"><span id="note">—</span><span id="detail">No pitch detected</span></div>
+      <span id="record-light" hidden></span>
       <div id="legend" hidden><span>Guide</span><span>Your pitch</span></div>
       <div class="graph-actions">
         <button id="record" type="button" aria-pressed="false" disabled>Record take</button>
@@ -372,11 +495,31 @@ dialog h2 { color: var(--heading); margin: 0 0 .95rem; font-size: 1.32rem; lette
         <div id="tuner-strings" role="group" aria-label="Target string" hidden></div>
       </div>
     </div>
+    <div class="row" id="review-panel" hidden>
+      <select id="review-round" aria-label="Recorded round"></select>
+      <span id="review-delta"></span>
+      <span id="review-stats" title="Share of detected pitches within 50 cents of the guide"></span>
+      <button type="button" id="save-review">Save WAV</button>
+      <button type="button" id="practice-again">Practice again</button>
+    </div>
     <div class="file-transport" id="file-transport" hidden>
       <audio id="audio" controls preload="metadata" aria-label="Play analyzed recording"></audio>
+      <select id="speed" aria-label="Playback speed">
+        <option value=".5">0.5×</option><option value=".75">0.75×</option><option value=".9">0.9×</option><option value="1" selected>1×</option>
+      </select>
+      <button id="mark-a" title="Start a loop at the playhead">Set A</button>
+      <button id="mark-b" title="Loop back to A" disabled>Set B</button>
+      <button id="clear-loop" hidden>Clear loop</button>
+      <output id="loop-info"></output>
       <button id="use-audio-shadow" type="button" title="Practice from the audio playhead" disabled>Use as shadow</button>
     </div>
     <div class="warmup-transport" id="warmup-transport" hidden>
+      <strong id="practice-now" hidden></strong>
+      <div id="coach" hidden>
+        <strong id="phase"></strong>
+        <button id="listen-again" type="button">Replay demo</button>
+        <button id="your-turn" type="button">My turn</button>
+      </div>
       <input id="warmup-seek" type="range" min="0" step="0.1" value="0" aria-label="Warmup position">
       <span id="warmup-clock"></span>
     </div>
@@ -390,14 +533,27 @@ dialog h2 { color: var(--heading); margin: 0 0 .95rem; font-size: 1.32rem; lette
         <span id="shadow-status" role="status"></span>
         <span id="match-status" role="status" hidden></span>
       </div>
+      <span id="review-notice" role="status" hidden></span>
+      <button type="button" id="review-latest" hidden>Review now</button>
       <p id="take-status" role="status" hidden></p>
     </div>
   </section>
   <aside id="warmup-panel" hidden aria-labelledby="warmup-title">
-    <h2 id="warmup-title">Vocal warmups</h2>
+    <div class="row"><h2 id="warmup-title">Warmups</h2><button id="related" type="button">Recordings</button></div>
+    <div id="capture-settings" class="row">
+      <label title="Singing turns stay in this browser"><input id="auto-record" type="checkbox" checked> Record locally</label>
+      <button id="last-review" type="button" hidden></button>
+    </div>
     <form id="warmup-form">
+      <label class="full-width">Practice <select id="plan"><option value="">Single exercise</option></select></label>
       <label class="full-width">Exercise <select id="warmup-pattern"></select></label>
-      <p id="warmup-hint"></p>
+      <p id="lesson-info" hidden>PitchTrace adaptation · <a id="lesson-link" target="_blank" rel="noopener noreferrer">Jeff Rolka lesson ↗</a></p>
+      <label class="full-width">Example before each exercise
+        <select id="example"><option value="voice">Synth voice + piano</option><option value="piano">Piano only</option><option value="off">Off</option></select>
+      </label>
+      <label id="coverage-label" class="full-width">Key progression
+        <select id="coverage"><option value="lesson">Guided progression</option><option value="range">Full key progression</option><option value="short">Short practice</option></select>
+      </label>
       <label>Voice range <select id="warmup-voice">
         <option value="custom">Custom</option>
       </select></label>
@@ -414,7 +570,10 @@ dialog h2 { color: var(--heading); margin: 0 0 .95rem; font-size: 1.32rem; lette
       </label>
       <p><span id="warmup-range-preview" aria-live="polite"></span></p>
       <button class="full-width" id="warmup-start" type="submit">Start exercise</button>
+      <p id="warmup-hint"></p>
+      <div id="steps" class="full-width"></div>
     </form>
+    <details id="sound-settings"><summary>Volume &amp; timing</summary>
     <label class="warmup-volume">
       Piano volume
       <input id="warmup-volume" type="range" min="0" max="250" step="5" value="150" aria-label="Warmup volume" aria-valuetext="150%">
@@ -427,8 +586,16 @@ dialog h2 { color: var(--heading); margin: 0 0 .95rem; font-size: 1.32rem; lette
       <button id="measure-sync" type="button" title="Put your mic near a speaker or earcup for three beeps">Speaker test (3 beeps)</button>
       <p id="sync-result" class="panel-help" role="status">Sing three lines with the piano. For the speaker test, hold the mic by a speaker or earcup.</p>
     </div>
+    </details>
   </aside>
   </div>
+  <dialog id="library" aria-labelledby="library-title">
+    <div class="row"><h2 id="library-title">Warmup recordings</h2><button id="library-close">Close</button></div>
+    <input id="search-recordings" type="search" placeholder="Search exercises, routines or voice ranges" aria-label="Search recordings">
+    <div class="row filters"><button id="all-recordings">All recordings</button><button id="this-warmup"></button></div>
+    <div id="recording-list"></div>
+    <p id="library-note"></p>
+  </dialog>
   <dialog id="open-audio-dialog" aria-labelledby="open-audio-title">
     <h2 id="open-audio-title">Open audio</h2>
     <div class="audio-options">
@@ -619,6 +786,30 @@ const WARMUP_EXERCISES = {
       {cue: "Light “ah”", notes: SHORT_ARCH, gate: .46, restBefore: 1},
     ],
   },
+  alignment: {
+    name: "Vowel pairs",
+    hint: "Keep one pitch. Alternate ee and oo, then open to ah without a new attack.",
+    parts: ["Ee","Oo","Ee","Oo","Ah"].map(cue => ({cue, notes:[[0,1.5]], gate:1})),
+  },
+  ribbon: {
+    name: "One-vowel runs",
+    hint: "Keep the notes joined on ee. Breathe and repeat on oh. Let the pitches move without pulsing the vowel.",
+    parts: ["Ee","Oh"].map((cue,i) => ({cue, restBefore:i, gate:1,
+      notes:[[0,.5],[2,.5],[4,.5],[5,.5],[7,1],[5,.5],[4,.5],[2,.5],[0,1.5]]})),
+  },
+  diction: {
+    name: "Vowels into words",
+    hint: "First sing the bare vowels. Repeat with me, my, moon. Hold the ah in my until the last moment.",
+    parts: ["Ee","Ah","Oo","Me","My","Moon"].map((cue,i) => ({
+      cue, restBefore:i === 3 ? 1 : 0, notes:[[[0,1],[4,2],[2,2]][i%3]], gate:1,
+    })),
+  },
+  release: {
+    name: "Light to legato",
+    hint: "Sing short, light oh sounds. Take a beat and join the same descending notes on one oh.",
+    parts: [.42,1].map((gate,i) => ({cue:i ? "Join “oh”" : "Light “oh”", gate, restBefore:i,
+      notes:[[7,1],[5,1],[4,1],[2,1],[0,2]]})),
+  },
   ear: {
     name: "Melody then chords",
     hint: "Sing on “oo” with the piano melody. Repeat on the same vowel with just soft chords and the gray guide.",
@@ -628,6 +819,118 @@ const WARMUP_EXERCISES = {
     ],
   },
 };
+
+// Original practice patterns for the lesson library. Durations are in beats.
+function phrase(cue, pitches, restBefore = 0, gate = 1, beat = 1, hold = 2) {
+  return {cue, restBefore, gate, notes:pitches.map((p,i) => [p,i === pitches.length-1 ? hold : beat])};
+}
+const downFive = [7,5,4,2,0];
+const rockScale = [...downFive,2,4,5,7,5,4,2,0];
+const octaveRun = [0,4,7,12,11,9,7,5,4,2,0];
+const fiveSounds = ["Ee","Eh","Ah","Oh","Oo"];
+const lessonDrills = {
+  gentleTurn: {
+    name:"Gentle two-note turns",
+    hint:"Alternate home and the next note on oo. Repeat the turn a fifth up, then settle back home.",
+    parts:[phrase("Oo",[0,2,0,2,0],0,1,.75),phrase("Oh",[7,9,7,9,7,4,0],1,1,.75)],
+  },
+  dailyArc: {
+    name:"Thirds into a scale",
+    hint:"Start on the third, touch the fifth and come down by step. Breathe before the longer return.",
+    parts:[phrase("Ee",[4,7,5,4,2,0],0,1,.75),phrase("Ah",[0,4,7,9,7,5,4,2,0],1,1,.5)],
+  },
+  rockWave: {
+    name:"Five down, up and back",
+    hint:"Start at the top on oo. Turn smoothly at both ends without repeating the turning note.",
+    parts:[phrase("Oo",rockScale,0,1,.5)],
+  },
+  mmDown: {
+    name:"M to vowel descent",
+    hint:"Start each descent with a quiet m, then carry the vowel down all five notes.",
+    parts:["Mee","Moh"].map((cue,i) => phrase(cue,downFive,i)),
+  },
+  rockSteps: {
+    name:"Trill to stepwise vowels",
+    hint:"Trill up five notes. After a breath repeat on ee, then switch to oo for the descent.",
+    parts:[phrase("Lip trill",[0,2,4,5,7]),phrase("Ee",[0,2,4,5,7],1,1,1,1),phrase("Oo",[5,4,2,0])],
+  },
+  fan: {
+    name:"Third and fifth returns",
+    hint:"Sing 1–3–1–5–1 on each vowel. Keep the home pitch steady when you return.",
+    parts:["Ee","Ah","Oo"].map((cue,i) => phrase(cue,[0,4,0,7,0],i ? 1 : 0,1,.75)),
+  },
+  octaveFlow: {
+    name:"Arpeggio up, scale down",
+    hint:"Rise through the chord on oo. Open to oh at the octave and come down by step.",
+    parts:[phrase("Oo",[0,4,7],0,1,.5,.5),phrase("Oh",octaveRun.slice(3),0,1,.5)],
+  },
+  octaveTrill: {
+    name:"Octave trill and release",
+    hint:"Trill the entire pattern. Breathe, then match the shape on a continuous oo.",
+    parts:[phrase("Lip trill",octaveRun,0,.99,.5),phrase("Oo",octaveRun,1,1,.5)],
+  },
+  extended: {
+    name:"Over the octave",
+    hint:"Trill to the ninth and back. Repeat on oo only in a comfortable key.",
+    parts:["Lip trill","Oo"].map((cue,i) => phrase(cue,[0,4,7,12,14,12,7,4,0],i,1,.5)),
+  },
+  shortArp: {
+    name:"Short arpeggio into a line",
+    hint:"Sing light, separate ah notes. Connect the same pitches on one vowel after the breath.",
+    parts:[phrase("Ah",[0,4,7,4,0],0,.44,.75,1),phrase("Ah",[0,4,7,4,0],1,1,.75)],
+  },
+  balance: {
+    name:"Breath and restart",
+    hint:"Sing two short mah sounds, take a small breath, then sustain ah on the same note. Repeat a third higher.",
+    parts:[phrase("Mah",[0,0],0,.5,.5,.5),phrase("Ah",[0],1,1,1,3),
+      phrase("Mah",[4,4],1,.5,.5,.5),phrase("Ah",[4],1,1,1,3)],
+  },
+  minorDown: {
+    name:"Minor warm-down",
+    hint:"Hear the lowered third. Descend on oh, then repeat more softly on oo.",
+    parts:["Oh","Oo"].map((cue,i) => phrase(cue,[7,5,3,2,0],i)) ,
+  },
+  wideVowels: {
+    name:"Ay, ah, oh crossing",
+    hint:"Keep ay open as you climb. Move to ah at the top and round to oh coming down.",
+    parts:[phrase("Ay",[0,2,4],0,1,1,1),phrase("Ah",[5,7]),phrase("Oh",[5,4,2,0])],
+  },
+  cardinal: {
+    name:"Five pure vowel descents",
+    hint:"One vowel per descent. Breathe between lines and keep the starting pitch the same.",
+    parts:fiveSounds.map((cue,i) => phrase(cue,downFive,i ? 1 : 0,1,.5,1)),
+  },
+  blends: {
+    name:"Three linked vowel sets",
+    hint:"Sing ee–eh–ah, eh–ah–oh, then ah–oh–oo. Connect the three sounds within each line.",
+    parts:[0,1,2].flatMap(i => [phrase(fiveSounds[i],[0,2],i ? 1 : 0,1,.5,.5),
+      phrase(fiveSounds[i+1],[4]),phrase(fiveSounds[i+2],[2,0],0,1,.5,1)]),
+  },
+  mayOpen: {
+    name:"May into ah and oo",
+    hint:"Use two light may syllables to start each line. Keep the descent smooth on ah, then oo.",
+    parts:["Ah","Oo"].flatMap((cue,i) => [phrase("May",[0,4],i,.75,1,1),phrase(cue,[7,5,4,2,0],0,1,.5)]),
+  },
+  sustain: {
+    name:"Turn and sustain",
+    hint:"Alternate adjacent notes lightly, then settle on one pitch. Change the vowel without restarting.",
+    parts:[phrase("Ee",[0,2,0,2,0],0,1,.5,1),phrase("Ay",[0],0,1,1,4),
+      phrase("Ay",[0,2,0,2,0],1,1,.5,1),phrase("Ah",[0],0,1,1,4)],
+  },
+  swell: {
+    name:"Swell and soften",
+    hint:"Start quietly, grow towards ah, then soften on oh and oo. Hold the same pitch throughout.",
+    parts:fiveSounds.map(cue => phrase(cue,[0])),
+  },
+  echoVowels: {
+    name:"Five vowels by ear",
+    hint:"Follow the melody on ee–eh–ah–oh–oo. After a breath, repeat with chord cues alone.",
+    parts:[false,true].flatMap(chords => fiveSounds.map((cue,i) => ({
+      ...phrase(cue,[[0,4,7,4,0][i]],chords && !i ? 1 : 0), chords,
+    }))),
+  },
+};
+Object.assign(WARMUP_EXERCISES,lessonDrills);
 
 function makeDetector(rate, frameSize, low, high, silence) {
   const lagStart = Math.floor(rate / high);
@@ -782,6 +1085,55 @@ const saveSyncButton = select("save-sync");
 const rangeSelect = select("range");
 const timeSpanReadout = select("time-span");
 const fitButton = select("fit");
+const plans = {
+  daily: ["Daily warmup", "hold","trill","vowelArch","ribbon","descend"],
+  clarity: ["Vowels to words", "vowels","alignment","vowelThirds","diction"],
+  agility: ["Agility & control", "articulation","release","ribbon","ear"],
+};
+const plan = select("plan");
+for (const [id,[name]] of Object.entries(plans)) plan.add(new Option(name,id));
+// The linked lessons are references. PitchTrace plays its own arrangements.
+const lessons = {
+  fjmYGIqZ1dU: ["Baritone","Full range · chord finale","balance swell wideVowels sustainedVowels",68],
+  qJJJ1HxD49c: ["Baritone","Full range · pure vowels","syllableDescent mayOpen blends trill cardinal"],
+  qqx_mDs1Knk: ["Baritone","Full range · articulation","mmDown trill octaveFlow shortArp"],
+  "6VZP7yCoMeE": ["Baritone","Rock","descend rockWave trill rockSteps"],
+  "KLpD-wRD9YI": ["Baritone","Ultimate","hold shortArp ribbon wideVowels octaveTrill"],
+  XE4jQ_ji2K0: ["Baritone","Gentle · Aug 2020","hold mmDown vowelArch gentleTurn",68],
+  JRk_CAJDJH8: ["Baritone","Basic technique","descend vowels alignment blends echoVowels"],
+  "I5M-0Z_CW-c": ["Baritone","Hold that note","trill sustain wideVowels swell",68],
+  iKpcu9niIQo: ["Baritone","Daily · Sep 2021","shortArp mmDown dailyArc octaveFlow"],
+  cCuSnm4kdmk: ["Baritone","Daily · Nov 2020","hold vowelArch arpeggio rockWave descend"],
+  TwiO_uVLbHk: ["Baritone","Daily · vowel pairs","sustain wideVowels alignment octaveFlow"],
+  gFjyr1bo8SM: ["Baritone","Extended range","swell blends octaveFlow extended"],
+  bcfs85dqbss: ["Baritone","Tone and onsets","balance articulation shortArp vowels"],
+  Z0ibvlCwNA8: ["Baritenor","Rock","rockWave octaveTrill sustain extended"],
+  iFJv8Hi9v3g: ["Baritenor","Daily · full range","descend blends octaveFlow scale sustain mmDown"],
+  "05OZpAOCtCY": ["Baritenor","Smooth singing","fan alignment shortArp ribbon cardinal"],
+  "15PHeKUKM4E": ["Baritenor","Ultimate","vowels rockWave wideVowels octaveFlow cardinal"],
+  qdyAyJXRZbk: ["Baritenor","Gentle","shortArp blends rockWave echoVowels minorDown",68],
+  "5AT90z9QeM4": ["Baritenor","Comprehensive","octaveFlow mmDown fan rockWave trill sustain extended"],
+  kyE1Fa67hRE: ["Baritenor","Full range · legato","balance fan trill octaveTrill blends release"],
+  W2C2G20YUdA: ["Baritenor","Basic · three voices","hold scale gentleTurn rockWave arpeggio"],
+  HZTGeqaU9bc: ["Tenor","Full range · pure vowels","descend octaveFlow trill octaveTrill cardinal"],
+  uHH7EumbqyQ: ["Tenor","Full range · agility","balance alignment ribbon extended"],
+  vcOF3H5aIVw: ["Tenor","Daily · Sep 2021","descend fan dailyArc octaveFlow"],
+  nIbRw3uJhwU: ["Tenor","Hold that note","sustain swell",68],
+  nw7yNmmJH1c: ["Tenor","Rock","rockWave alignment octaveTrill sustain octaveFlow minorDown"],
+  b0jn7uCnLZQ: ["Tenor","Scales and arpeggios","descend rockWave trill ribbon octaveFlow"],
+  HRF9vB8lauM: ["Bass-baritone","Vowel alignment","swell echoVowels",68],
+  "-Ox1h16GG-s": ["Tenor","Thirds study","vowelThirds fan ribbon"],
+};
+for (const voice of new Set(Object.values(lessons).map(row => row[0]))) {
+  const group = document.createElement("optgroup");
+  group.label = "Jeff Rolka · " + voice;
+  for (const [id,[range,title,order]] of Object.entries(lessons)) {
+    if (range !== voice) continue;
+    plans[id] = [voice + " · " + title, ...order.split(" ")];
+    group.append(new Option(plans[id][0],id));
+  }
+  plan.append(group);
+}
 const warmupPanel = select("warmup-panel");
 const warmupToggle = select("warmups");
 const warmupPlay = select("warmup-start");
@@ -828,9 +1180,14 @@ function warmupGuideTime() {
 }
 const warmupVolume = select("warmup-volume");
 const warmupVolumeLevel = select("warmup-volume-level");
+const drillGroup = document.createElement("optgroup");
+drillGroup.label = "Lesson exercises";
 for (const [key, exercise] of Object.entries(WARMUP_EXERCISES)) {
-  warmupExercise.add(new Option(exercise.name, key));
+  const option = new Option(exercise.name,key);
+  if (lessonDrills[key]) drillGroup.append(option);
+  else warmupExercise.add(option);
 }
+warmupExercise.append(drillGroup);
 for (const voice of Object.keys(WARMUP_VOICES)) warmupVoice.add(new Option(voice, voice));
 for (let note = RANGES.wide[0]; note <= RANGES.wide[1]; note++) {
   warmupLow.add(new Option(noteName(note), note));
@@ -1002,7 +1359,15 @@ function syncStatus() {
   takeStatus.hidden = !takeMessage || tunerOpen;
   select("input-controls").hidden = mode !== "mic" || (!mic && !micError);
   select("level").hidden = !mic;
-  select("legend").hidden = !warmup && !showsShadow();
+  const reviewing=usesTrack() && fromFile.review && !tunerOpen;
+  select("legend").hidden = !warmup && !showsShadow() && !reviewing;
+  select("review-panel").hidden=!reviewing;
+  document.querySelector("main").toggleAttribute("data-review",!!reviewing);
+  select("auto-record").disabled=Boolean(warmup || preparingWarmup);
+  select("record-light").hidden=!warmup?.recording;
+  select("review-latest").disabled=!!(warmup || preparingWarmup || take);
+  select("last-review").disabled=select("review-latest").disabled;
+  if (library.open) renderLibrary();
   warmupToggle.disabled = warmupPanel.hidden && (micStarting || Boolean(take));
   warmupToggle.setAttribute("aria-expanded", String(!warmupPanel.hidden));
   warmupToggle.textContent = warmupPanel.hidden ? "Warmups" : "Exit warmups";
@@ -1018,7 +1383,7 @@ function syncStatus() {
   select("file-transport").hidden = tunerOpen || !usesTrack() || !fromFile.url;
   select("use-audio-shadow").disabled = fromFile.lastVoiced < 0;
   fitButton.disabled = !usesTrack() || !fromFile.duration;
-  recordButton.disabled = !mic || Boolean(take?.finishing) || (!take && micPaused());
+  recordButton.disabled = (!take && !!warmup?.recording) || !mic || Boolean(take?.finishing) || (!take && micPaused());
   recordButton.textContent = take && !take.finishing ? "Stop recording" : "Record take";
   recordButton.setAttribute("aria-pressed", String(Boolean(take && !take.finishing)));
   takeStatus.textContent = take?.recorder.state === "paused" ? "Recording paused." : takeMessage;
@@ -1028,12 +1393,20 @@ function syncStatus() {
   saveTakeLink.tabIndex = replayTakeButton.disabled ? -1 : 0;
 }
 
+function restoreReviewRange() {
+  if (fromFile.restoreRange && pitchRange===fromFile.reviewRange) {
+    pitchRange=fromFile.restoreRange.range;
+    rangeSelect.value=fromFile.restoreRange.choice;
+  }
+  fromFile.restoreRange=null;
+}
 function setMode(next) {
   if (next === "file") {
     tunerOpen = false;
     warmupPanel.hidden = true;
   }
   if (mode === next) return;
+  if (next==="mic") restoreReviewRange();
   audio.pause();
   if (next === "file") {
     stopMic();
@@ -1070,6 +1443,7 @@ function toggleMicPause() {
   if (pausing) {
     if (syncTest) endSyncTest("Speaker test cancelled when the mic paused.", false);
     if (sungSync) endSungSync("Singing test cancelled when the mic paused.");
+    pauseReview(warmup);
     warmup?.player.pause();
     if (take?.recorder.state === "recording") {
       take.pausedAt = mic.context.currentTime;
@@ -1213,6 +1587,7 @@ async function openRecording(file, label) {
   fileJob?.abort();
   const job = new AbortController();
   fileJob = job;
+  restoreReviewRange();
   setMode("file");
   timeSpan = 12;
   viewStart = null;
@@ -1222,7 +1597,9 @@ async function openRecording(file, label) {
     label, status: "Opening " + label + "…", error: false, pitches: null, trace: null,
     url: URL.createObjectURL(file), duration: 0, lastVoiced: -1,
   };
+  clearLoop();
   audio.src = fromFile.url;
+  audio.defaultPlaybackRate = audio.playbackRate = Number(select("speed").value);
   syncStatus();
   try {
     const recording = await analyzeRecording(file, job.signal, progress => {
@@ -1231,6 +1608,13 @@ async function openRecording(file, label) {
     });
     job.signal.throwIfAborted();
     Object.assign(fromFile, recording);
+    if (recording.review) {
+      setupReview(recording);
+      if (select("review-latest").dataset.id===recording.review.id && !temporaryAudio.has(recording.review.id)) {
+        select("review-latest").hidden=true;
+        reviewNotice("");
+      }
+    }
     const detail = recording.lastVoiced < 0 ? "No clear pitch found. Try an isolated vocal." :
       clock(recording.duration) + (recording.trace ? " · Saved microphone trace" : "");
     fromFile.status = label + " · " + detail;
@@ -1244,9 +1628,76 @@ async function openRecording(file, label) {
   }
 }
 
+function setupReview(recording) {
+  const {review,trace,guide}=recording;
+  const rounds=select("review-round");
+  rounds.replaceChildren(...review.rounds.map((r,i)=>new Option((i+1)+" · "+r.label,r.time)));
+  select("save-review").hidden=!recordings.has(review.id);
+  select("practice-again").hidden=!recordings.get(review.id)?.settings;
+  let voiced=0, matched=0, low=Infinity, high=-Infinity;
+  for (const [i,point] of guide.entries()) {
+    if (!Number.isFinite(point.pitch)) continue;
+    low=Math.min(low,point.pitch);
+    high=Math.max(high,point.pitch);
+    if (!Number.isFinite(trace[i].pitch)) continue;
+    voiced++;
+    if (Math.abs(trace[i].pitch-point.pitch)<=.5) matched++;
+  }
+  select("review-stats").textContent=voiced ? Math.round(100*matched/voiced)+"% within ±50¢" : "No matched pitches";
+  if (Number.isFinite(low)) {
+    fromFile.restoreRange={range:pitchRange,choice:rangeSelect.value};
+    const span=Math.min(54,Math.max(12,high-low+6));
+    setPitchRange((low+high-span)/2,span);
+    fromFile.reviewRange=pitchRange;
+  }
+}
+
 function recordingTrace(recording) {
   return recording.trace ?? Array.from(recording.pitches, (pitch, index) => ({time: index * PITCH_STEP, pitch}));
 }
+
+let loopA = null, loopB = null;
+function clearLoop() {
+  graphDirty = true;
+  loopA = loopB = null;
+  select("mark-b").disabled = true;
+  select("clear-loop").hidden = true;
+  select("loop-info").textContent = "";
+}
+select("speed").onchange = event => {
+  audio.preservesPitch = true;
+  audio.playbackRate = Number(event.target.value);
+};
+select("clear-loop").onclick = clearLoop;
+select("mark-a").onclick = () => {
+  clearLoop();
+  loopA = audio.currentTime;
+  select("mark-b").disabled = false;
+  select("clear-loop").hidden = false;
+  select("loop-info").textContent = "A " + loopA.toFixed(2) + " s";
+};
+select("mark-b").onclick = () => {
+  if (audio.currentTime < loopA + .25) {
+    loopB = null;
+    graphDirty = true;
+    select("loop-info").textContent = "Set B at least 0.25 s after A";
+    return;
+  }
+  graphDirty = true;
+  loopB = audio.currentTime;
+  select("loop-info").textContent = loopA.toFixed(2) + " – " + loopB.toFixed(2) + " s";
+  audio.currentTime = loopA;
+};
+function checkLoop() {
+  if (loopB !== null && !audio.paused && !audio.seeking && audio.currentTime >= loopB) audio.currentTime = loopA;
+}
+audio.addEventListener("timeupdate", checkLoop);
+audio.addEventListener("ended", () => {
+  if (loopB !== null && usesTrack()) {
+    audio.currentTime = loopA;
+    audio.play().catch(() => {});
+  }
+});
 
 function useAudioShadow() {
   if (!usesTrack() || fromFile.lastVoiced < 0) return;
@@ -1339,13 +1790,13 @@ async function readTakeTrace(file) {
     trace.push({time, pitch});
     previous = time;
   }
-  return {duration, trace};
+  return {duration, trace,...await readReview(file,size+52+pcmSize,trace,duration)};
 }
 
 function syncShadowControls() {
   const download = select("download-trace");
   download.disabled = !downloadableTrace().length;
-  download.title = shadowIsRecorded ? "Download the recorded take’s pitch trace" : "Download the live pitch trace";
+  download.title = usesTrack() && fromFile.review ? "Save this recording’s pitch trace" : shadowIsRecorded ? "Download the recorded take’s pitch trace" : "Download the live pitch trace";
   const toggle = select("match-timing");
   toggle.disabled = mode !== "mic" || !shadow || Boolean(warmup);
   toggle.setAttribute("aria-pressed", String(matchTiming));
@@ -1369,6 +1820,7 @@ function resetLiveTrace() {
 }
 
 function downloadableTrace() {
+  if (usesTrack() && fromFile.review) return fromFile.trace;
   return shadowIsRecorded ? shadow : liveVoiced ? live : [];
 }
 
@@ -1459,6 +1911,352 @@ function setShadow(trace, message, {fromTake = false, audioStart = null} = {}) {
   syncStatus();
 }
 
+// The index stays small. Load audio only when a recording is played or saved.
+const library = select("library");
+const recordings = new Map();
+const temporaryAudio = new Map();
+let database, filterKey="", savingReviews=0;
+function recordingDB() {
+  if (!database) database = new Promise((resolve,reject)=>{
+    const req=indexedDB.open("pitchtrace.warmups",1);
+    req.onupgradeneeded=()=>{
+      req.result.createObjectStore("index",{keyPath:"id"});
+      req.result.createObjectStore("audio");
+    };
+    req.onsuccess=()=>resolve(req.result);
+    req.onerror=()=>reject(req.error);
+  });
+  return database;
+}
+async function recordingTransaction(write,run) {
+  const db=await recordingDB();
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction(["index","audio"],write ? "readwrite" : "readonly");
+    tx.onabort=()=>reject(tx.error);
+    const req=run(tx.objectStore("index"),tx.objectStore("audio"));
+    tx.oncomplete=()=>resolve(req.result);
+  });
+}
+function selectedKey() {
+  return plan.value ? "plan:"+plan.value : "exercise:"+warmupExercise.value;
+}
+function selectedName() {
+  return plans[plan.value]?.[0] ?? WARMUP_EXERCISES[warmupExercise.value].name;
+}
+function matchesWarmup(item,key) {
+  return !key || item.key===key || item.rounds.some(r=>r.key===key);
+}
+function sortedRecordings() {
+  return [...recordings.values()].sort((a,b)=>b.created-a.created);
+}
+function syncRecents() {
+  const items=sortedRecordings().filter(r=>matchesWarmup(r,selectedKey()));
+  select("related").textContent="Recordings · "+items.length;
+  const last=select("last-review");
+  last.hidden=!items.length;
+  if (items.length) {
+    last.textContent="▶  "+clock(items[0].duration)+" · "+new Date(items[0].created).toLocaleString(undefined,{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
+    last.onclick=()=>reviewRecording(items[0],selectedKey());
+  }
+  if (library.open) renderLibrary();
+}
+async function recordingFile(id) {
+  const file=temporaryAudio.get(id) ?? await recordingTransaction(false,(_,files)=>files.get(id));
+  if (!file) throw new Error("Recording unavailable.");
+  return file;
+}
+function reviewNotice(text) {
+  select("review-notice").textContent=text;
+  select("review-notice").hidden=!text;
+}
+async function reviewRecording(item,key="") {
+  if (warmup || preparingWarmup || take) return;
+  try {
+    const file=await recordingFile(item.id);
+    if (warmup || preparingWarmup || take) return;
+    if (library.open) library.close();
+    const jump=item.key===key ? 0 : item.rounds.find(r=>r.key===key)?.time ?? 0;
+    await openRecording(file,item.name);
+    if (fromFile.review?.id!==item.id || !usesTrack()) return;
+    audio.currentTime=jump;
+    if (matchMedia("(max-width:899px)").matches) select("trace-toolbar").scrollIntoView();
+    audio.play().catch(()=>{});
+  } catch (e) { reviewNotice("Could not open recording. "+e.message); }
+}
+async function saveRecording(item) {
+  try {
+    const link=document.createElement("a");
+    link.href=URL.createObjectURL(await recordingFile(item.id));
+    link.download="PitchTrace "+item.name.replace(/[\\/:*?"<>|]/g,"-")+" "+new Date(item.created).toISOString().slice(0,19).replace(/:/g,"-")+".wav";
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+  } catch (e) { alert(e.message); }
+}
+async function removeRecording(item) {
+  if (!confirm("Delete this recording of "+item.name+" from this browser? Download a WAV first if you want to keep it.")) return;
+  try {
+    if (!temporaryAudio.delete(item.id)) await recordingTransaction(true,(index,files)=>{
+      index.delete(item.id);
+      return files.delete(item.id);
+    });
+    recordings.delete(item.id);
+    if (select("review-latest").dataset.id===item.id) {
+      select("review-latest").hidden=true;
+      reviewNotice("");
+    }
+    if (fromFile.review?.id===item.id) {
+      audio.pause();
+      audio.removeAttribute("src");
+      audio.load();
+      restoreReviewRange();
+      URL.revokeObjectURL(fromFile.url);
+      fromFile={status:"Recording removed.",error:false,pitches:null,trace:null,url:null,duration:0,lastVoiced:-1};
+      clearLoop();
+    }
+    syncRecents();
+    syncStatus();
+  } catch(e) { alert("Could not delete the recording. "+e.message); }
+}
+function renderLibrary() {
+  const list=select("recording-list");
+  list.replaceChildren();
+  const query=select("search-recordings").value.toLowerCase().trim();
+  const items=sortedRecordings().filter(item=>matchesWarmup(item,filterKey) &&
+    [item.name,item.voice,...item.rounds.map(r=>r.name)].some(t=>t.toLowerCase().includes(query)));
+  select("all-recordings").setAttribute("aria-pressed",String(!filterKey));
+  select("this-warmup").setAttribute("aria-pressed",String(!!filterKey));
+  select("this-warmup").textContent=selectedName();
+  for (const item of items) {
+    const row=document.createElement("article");
+    const info=document.createElement("div");
+    const name=document.createElement("strong");
+    name.textContent=item.name;
+    const meta=document.createElement("small");
+    meta.textContent=[new Date(item.created).toLocaleString(),clock(item.duration),item.voice,item.bpm+" BPM",temporaryAudio.has(item.id)?"Tab only":""].filter(Boolean).join(" · ");
+    info.append(name,meta);
+    row.append(info);
+    for (const [label,action] of [["Review",()=>reviewRecording(item,filterKey)],["WAV",()=>saveRecording(item)],["Delete",()=>removeRecording(item)]]) {
+      const button=document.createElement("button");
+      button.textContent=label;
+      button.onclick=action;
+      button.setAttribute("aria-label",label+" "+item.name);
+      button.disabled=label==="Review" && !!(take||warmup||preparingWarmup);
+      row.append(button);
+    }
+    list.append(row);
+  }
+  if (!items.length) list.textContent=query ? "No matching recordings." : "No recordings here yet. Sing a warmup to save your first take.";
+  select("library-note").textContent=warmup || take || preparingWarmup ? "Stop the current session to play a recording." : "Stored in this browser. Download WAVs to keep a copy with the pitch guide.";
+}
+function openLibrary(key) {
+  if (warmup && mic && !micPaused()) toggleMicPause();
+  filterKey=key;
+  select("search-recordings").value="";
+  renderLibrary();
+  if (!library.open) library.showModal();
+}
+select("recordings").onclick=()=>openLibrary("");
+select("related").onclick=()=>openLibrary(selectedKey());
+select("all-recordings").onclick=()=>openLibrary("");
+select("this-warmup").onclick=()=>openLibrary(selectedKey());
+select("search-recordings").oninput=renderLibrary;
+select("library-close").onclick=()=>library.close();
+select("review-round").onchange=event=>{
+  clearLoop();
+  audio.currentTime=Number(event.target.value);
+  viewStart=null;
+};
+select("save-review").onclick=()=>saveRecording(recordings.get(fromFile.review.id));
+select("practice-again").onclick=()=>{
+  const s=recordings.get(fromFile.review.id)?.settings;
+  if (!s) return;
+  setMode("mic");
+  warmupPanel.hidden=false;
+  for (const [control,value] of [[plan,s.plan],[warmupExercise,s.exercise],[warmupVoice,s.voice],
+      [warmupLow,s.low],[warmupHigh,s.high],[warmupTempo,s.tempo],[warmupChordHits,s.hits],
+      [select("example"),s.example],[select("coverage"),s.coverage]]) {
+    if (Array.from(control.options).some(option=>option.value===value)) control.value=value;
+  }
+  syncWarmupOptions();
+  syncStatus();
+  warmupPlay.focus();
+};
+select("auto-record").onchange=()=>{
+  try { localStorage.setItem("pitchtrace.autoRecord",String(select("auto-record").checked)); } catch {}
+};
+try { select("auto-record").checked=localStorage.getItem("pitchtrace.autoRecord")!=="false"; } catch {}
+recordingTransaction(false,index=>index.getAll()).then(rows=>{
+  for (const row of rows) recordings.set(row.id,row);
+  syncRecents();
+}).catch(()=>reviewNotice("Browser storage unavailable. Download recordings before leaving this tab."));
+
+// Capture the microphone only. Timestamp PCM and pitch observations on the
+// same AudioContext clock so seeking the piano never rewinds the take.
+const reviewProcessor = `
+class WarmupRecorder extends AudioWorkletProcessor {
+  constructor() {
+    super();
+    this.samples=new Int16Array(512);
+    this.used=0;
+  }
+  process(inputs) {
+    const channel=inputs[0][0];
+    if (!channel) return true;
+    for (let i=0;i<channel.length;i++) {
+      if (!this.used) this.start=currentFrame+i;
+      this.samples[this.used++]=Math.max(-32768,Math.min(32767,channel[i]*32768));
+      if (this.used===this.samples.length) {
+        this.port.postMessage({start:this.start,pcm:this.samples},[this.samples.buffer]);
+        this.samples=new Int16Array(512);
+        this.used=0;
+      }
+    }
+    return true;
+  }
+}
+registerProcessor("warmup-recorder",WarmupRecorder);`;
+async function prepareRecorder(input) {
+  if (input.recorderReady) return input.recorderReady;
+  const url="data:text/javascript;charset=utf-8,"+encodeURIComponent(reviewProcessor);
+  input.recorderReady=input.context.audioWorklet.addModule(url);
+  await input.recorderReady;
+}
+
+function beginReview(session,input) {
+  const node=new AudioWorkletNode(input.context,"warmup-recorder",{numberOfOutputs:0});
+  const rec={node,input,frames:0,parts:[],trace:[],guide:[],cues:[],rounds:[],start:null,
+    name:selectedName(),key:selectedKey(),created:Date.now(),voice:warmupVoice.value,
+    settings:{plan:plan.value,exercise:warmupExercise.value,voice:warmupVoice.value,
+      low:warmupLow.value,high:warmupHigh.value,tempo:warmupTempo.value,hits:warmupChordHits.value,
+      example:select("example").value,coverage:select("coverage").value},
+    exercises:plan.value ? plans[plan.value].slice(1) : [warmupExercise.value]};
+  node.port.onmessage=({data:{start,pcm}})=>{
+    if (rec.start===null || start+pcm.length<=rec.start) return;
+    const block=pcm.subarray(Math.max(0,rec.start-start));
+    rec.parts.push(block);
+    rec.frames+=block.length;
+  };
+  input.source.connect(node);
+  session.recording=rec;
+  session.player.addEventListener("pause",()=>pauseReview(session));
+  node.onprocessorerror=()=>{
+    if (session.recording) {
+      endReview(session);
+      reviewNotice("Recording interrupted. Earlier audio is available if captured.");
+    }
+  };
+}
+document.addEventListener("visibilitychange",()=>{
+  if (document.hidden && warmup?.recording && mic && !micPaused()) toggleMicPause();
+});
+function pauseReview(session) {
+  const rec=session?.recording;
+  if (!rec || rec.start===null) return;
+  rec.start=null;
+  rec.lastCue=null;
+  // Drop observations from the unfinished audio block at a cut.
+  const end=rec.frames/TAKE_SAMPLE_RATE;
+  for (const series of [rec.trace,rec.guide,rec.rounds]) {
+    while (series.length && series.at(-1).time>=end) series.pop();
+  }
+  while (rec.cues.length && rec.cues.at(-1).start>=end) rec.cues.pop();
+  if (rec.cues.length) rec.cues.at(-1).end=Math.min(end,rec.cues.at(-1).end);
+  if (rec.trace.length) {
+    const gap={time:rec.trace.at(-1).time,pitch:NaN};
+    rec.trace.push(gap);
+    rec.guide.push(gap);
+  }
+}
+function recordReviewFrame(session,playing,pitch) {
+  const rec=session.recording;
+  const section=session.section;
+  if (!playing || !section || section.demo || syncTest || sungSync || document.hidden) {
+    pauseReview(session);
+    return;
+  }
+  const now=Math.round(rec.input.context.currentTime*TAKE_SAMPLE_RATE);
+  if (rec.start===null) {
+    rec.start=now;
+    rec.base=rec.frames;
+  }
+  const time=(rec.base+now-rec.start)/TAKE_SAMPLE_RATE-CAPTURE_DELAY;
+  if (time<rec.base/TAKE_SAMPLE_RATE || time<=(rec.trace.at(-1)?.time ?? -1)) return;
+  const guideTime=warmupGuideTime()-CAPTURE_DELAY-rec.input.inputLatency;
+  const target=timedPitch(session.program.trace,guideTime);
+  const cue=section.cues.find(c=>guideTime>=c.start && guideTime<c.end);
+  if (section!==rec.lastSection) {
+    const name=section.step?.exercise.name ?? rec.name;
+    rec.rounds.push({time,name,key:"exercise:"+rec.exercises[section.step?.index??0],
+      label:name+" · "+noteName(section.firstPitch)});
+    rec.lastSection=section;
+  }
+  if (cue) {
+    if (cue!==rec.lastCue) rec.cues.push({text:cue.text,start:time,end:time});
+    rec.cues.at(-1).end=time+.025;
+  }
+  rec.lastCue=cue;
+  rec.trace.push({time,pitch});
+  rec.guide.push({time,pitch:target});
+}
+
+// Retain the standard WAV data and PitchTrace pitch chunk. The optional
+// trailing guide chunk makes an exported workout reviewable after import.
+async function reviewWave(rec,item) {
+  const header=new DataView(await pcmWave([new Float32Array(0)],TAKE_SAMPLE_RATE,rec.trace).arrayBuffer());
+  const json=new TextEncoder().encode(JSON.stringify({version:1,item,cues:rec.cues,guide:rec.guide.map(p=>p.pitch)}));
+  const tail=new DataView(new ArrayBuffer(8));
+  tag(tail,0,"wrev");
+  tail.setUint32(4,json.length,true);
+  header.setUint32(header.byteLength-4,rec.frames*2,true);
+  header.setUint32(4,header.byteLength+rec.frames*2+json.length+json.length%2,true);
+  return new Blob([header,...rec.parts,tail,json,new Uint8Array(json.length%2)],{type:"audio/wav"});
+}
+async function readReview(file,offset,trace,duration) {
+  if (file.size<offset+8 || file.size-offset>16000000) return {};
+  try {
+    const tail=new DataView(await file.slice(offset).arrayBuffer());
+    if (!hasTag(tail,0,"wrev")) return {};
+    const bytes=tail.getUint32(4,true);
+    const {version,item,cues,guide}=JSON.parse(new TextDecoder().decode(new Uint8Array(tail.buffer,8,bytes)));
+    const valid=t=>Number.isFinite(t)&&t>=0&&t<=duration+.06;
+    if (version!==1 || !Array.isArray(guide) || guide.length!==trace.length ||
+        !guide.every(n=>n===null || Number.isFinite(n)&&n>=30&&n<=90) ||
+        !Array.isArray(cues) || !cues.every(c=>valid(c.start)&&valid(c.end)&&typeof c.text==="string"&&c.text.length<80) ||
+        !Array.isArray(item.rounds) || item.rounds.length>10000 ||
+        !item.rounds.every(r=>valid(r.time)&&typeof r.label==="string"&&r.label.length<180)) return {};
+    return {review:item,guide:trace.map((p,i)=>({time:p.time,pitch:guide[i]??NaN})),cues};
+  } catch { return {}; }
+}
+function endReview(session) {
+  const rec=session.recording;
+  if (!rec) return;
+  pauseReview(session);
+  session.recording=null;
+  rec.input.source.disconnect(rec.node);
+  rec.node.port.close();
+  if (!rec.frames || !rec.rounds.length) return;
+  const item={id:crypto.randomUUID(),key:rec.key,name:rec.name,voice:rec.voice,bpm:session.bpm,
+    created:rec.created,duration:rec.frames/TAKE_SAMPLE_RATE,rounds:rec.rounds,settings:rec.settings};
+  savingReviews++;
+  reviewNotice("Saving warmup…");
+  reviewWave(rec,item).then(async file=>{
+    try {
+      await recordingTransaction(true,(index,files)=>{
+        index.add(item);
+        return files.add(file,item.id);
+      });
+    } catch {
+      temporaryAudio.set(item.id,file);
+    }
+    recordings.set(item.id,item);
+    syncRecents();
+    reviewNotice(temporaryAudio.has(item.id) ? "Tab only · Download this WAV before leaving." : "Warmup saved · "+clock(item.duration));
+    select("review-latest").hidden=false;
+    select("review-latest").onclick=()=>reviewRecording(item);
+    select("review-latest").dataset.id=item.id;
+  }).catch(e=>reviewNotice("Could not save warmup. "+e.message)).finally(()=>savingReviews--);
+}
+
 function startTake() {
   if (!mic || micPaused() || take) return;
   try {
@@ -1525,27 +2323,127 @@ async function finalizeTake(capture) {
   }
 }
 
-function warmupSettings() {
-  const exercise = WARMUP_EXERCISES[warmupExercise.value];
+function exerciseSpan(exercise) {
+  const pitches = exercise.parts.flatMap(part => part.notes.map(note => note[0]));
+  return Math.max(...pitches) - Math.min(...pitches);
+}
+
+function warmupSettings(exercise) {
   const low = Number(warmupLow.value);
   const high = Number(warmupHigh.value);
+  if (plan.value && !exercise) {
+    const required = lessons[plan.value]
+      ? Math.max(...plans[plan.value].slice(1).map(id => exerciseSpan(WARMUP_EXERCISES[id]))) : 7;
+    return {exercise:WARMUP_EXERCISES[warmupExercise.value],low,high,firstRoot:low,lastRoot:high-required};
+  }
+  exercise ??= WARMUP_EXERCISES[warmupExercise.value];
   const intervals = exercise.parts.flatMap(part => part.notes.map(note => note[0]));
   const firstRoot = low - Math.min(...intervals);
   const lastRoot = high - Math.max(...intervals);
+
   return {exercise, low, high, firstRoot, lastRoot};
 }
+
+// A lesson moves from the middle of the voice towards its edges. A key
+// is a whole repetition of the phrase, not one target within the phrase.
+function lessonRoots(id, exercise, index, total) {
+  const {firstRoot:lo,lastRoot:hi} = warmupSettings(exercise);
+  if (hi < lo) return [];
+  const available = hi-lo+1;
+  if (exercise.descendingRange) {
+    const voice = WARMUP_VOICES[warmupVoice.value];
+    const top = voice ? exercise.descendingRange[1]+voice[0]-WARMUP_VOICES.Baritone[0] : hi;
+    const start = clamp(top,Math.min(hi,lo+7),hi);
+    return Array.from({length:Math.min(8,start-lo+1)},(_,i)=>start-i);
+  }
+  const compact = select("coverage").value === "short";
+  const full = select("coverage").value === "range";
+  const down = ["descend","mmDown","minorDown","syllableDescent","rockWave","cardinal"].includes(id);
+  const wide = exerciseSpan(exercise)>=12;
+  const long = exercise.parts.reduce((n,p)=>n+p.notes.reduce((s,note)=>s+note[1],0),0)>=15;
+  const size = Math.min(available,compact ? 3 : full ? available : long ? 8 : wide ? 10 : 11);
+  const progress = index / Math.max(1,total-1);
+  const placement = id==="cardinal" && !full ? .88 : down ? 0 : wide ? 1 : .22 + progress*.62;
+  const bottom = lo + Math.round((available-size)*placement);
+  const keys = Array.from({length:size},(_,i)=>bottom+i);
+  if (!compact && !full && down && index===0) {
+    // Start near the speaking register, work down, then cross the starting
+    // key on the way up. The rock opener starts on B-flat 3 for Baritenor.
+    const start = Math.min(6,size-1);
+    return [...keys.slice(0,start+1).reverse(),...keys.slice(1),...keys.slice(start,-1).reverse()];
+  }
+  if (!compact && down) keys.reverse();
+  // Cooldowns land at the bottom. Longer compound lines take one pass.
+  if (!compact && !full && (long || id==="minorDown" || (down && index===total-1))) return keys;
+  return keys.concat(keys.slice(0,-1).reverse());
+}
+
+function practiceProgram(preview = false) {
+  const ids = plan.value ? plans[plan.value].slice(1) : [warmupExercise.value];
+  const program = {notes:[], trace:[], sections:[], steps:[], duration:0};
+  const bpm = Number(warmupTempo.value);
+  const example = select("example").value;
+  for (const [index,id] of ids.entries()) {
+    const exercise = WARMUP_EXERCISES[id];
+    let roots;
+    if (plan.value) roots = lessonRoots(id,exercise,index,ids.length);
+    else {
+      const {firstRoot,lastRoot} = warmupSettings();
+      const keys = Array.from({length:lastRoot-firstRoot+1},(_,i)=>firstRoot+i);
+      roots = exercise.descendingRange ? keys.reverse() : keys.concat(keys.slice(0,-1).reverse());
+    }
+    if (!roots.length) return null;
+    const step = {exercise, time:program.duration, index, rounds:roots.length, keys:new Set(roots).size};
+    program.steps.push(step);
+    if (exercise.harmony) program.harmony = true;
+    const pattern = warmupProgram(exercise,roots[0],1,bpm,Number(warmupChordHits.value));
+    const pause = 2 * 60/bpm;
+    const demo = example !== "off";
+    step.practice = step.time + (demo ? pattern.duration + pause : 0);
+    step.end = step.practice + pattern.duration*roots.length;
+    program.duration = step.end + (plan.value ? 2 : 0);
+    if (preview) continue;
+    for (let i=demo ? -1 : 0; i<roots.length; i++) {
+      const root = roots[Math.max(i,0)];
+      const offset = i<0 ? step.time : step.practice+i*pattern.duration;
+      const shift = root-roots[0];
+      const section = pattern.sections[0];
+      const voice = i<0 && example==="voice";
+      const line = {step,root,time:offset,phrase:offset+section.phrase,end:offset+section.end,
+        firstPitch:section.firstPitch+shift, demo:i<0, voice, round:i+1,
+        direction:i>0 ? Math.sign(root-roots[i-1]) : 0,
+        cues:section.cues.map(c=>({...c,start:c.start+offset,end:c.end+offset})),
+        targets:section.targets.map(t=>({pitch:t.pitch+shift,start:t.start+offset,end:t.end+offset}))};
+      program.sections.push(line);
+      for (const note of pattern.notes) program.notes.push({...note,start:note.start+offset,
+        pitch:note.pitch+shift,level:note.level*(voice && note.start>=section.phrase ? .32 : 1)});
+      for (const point of pattern.trace) program.trace.push({time:point.time+offset,pitch:point.pitch+shift});
+    }
+  }
+  return program;
+}
+
 
 function syncWarmupOptions(event) {
   const changed = event?.target;
   const exercise = WARMUP_EXERCISES[warmupExercise.value];
-  if (changed === warmupExercise) {
-    if (exercise.descendingRange && warmupVoice.value === "custom") warmupVoice.value = "Baritone";
-    warmupTempo.value = exercise.tempo ?? 76;
+  const lesson = lessons[plan.value];
+  select("coverage").options[1].textContent = plan.value==="fjmYGIqZ1dU" ? "Full range · fixed chord finale" : "Every key in range";
+  select("coverage-label").hidden = !plan.value;
+  select("lesson-info").hidden = !lesson;
+  if (lesson) {
+    select("lesson-link").href = "https://www.youtube.com/watch?v=" + plan.value;
+    if (changed === plan) warmupVoice.value = lesson[0];
+  }
+  warmupExercise.parentElement.hidden = !!plan.value;
+  if (changed === plan || changed === warmupExercise) {
+    if (!plan.value && exercise.descendingRange && warmupVoice.value === "custom") warmupVoice.value = "Baritone";
+    warmupTempo.value = plan.value ? (lesson?.[3] ?? 76) : exercise.tempo ?? 76;
   }
   const voice = WARMUP_VOICES[warmupVoice.value];
-  if ((changed === warmupVoice || changed === warmupExercise) && voice) {
-    const [low, high] = exercise.descendingRange ?? voice;
-    const transpose = exercise.descendingRange ? voice[0] - WARMUP_VOICES.Baritone[0] : 0;
+  if ((changed === warmupVoice || changed === warmupExercise || changed === plan) && voice) {
+    const [low, high] = (!plan.value && exercise.descendingRange) || voice;
+    const transpose = !plan.value && exercise.descendingRange ? voice[0] - WARMUP_VOICES.Baritone[0] : 0;
     warmupLow.value = low + transpose;
     warmupHigh.value = high + transpose;
   } else if (changed === warmupLow || changed === warmupHigh) {
@@ -1553,11 +2451,43 @@ function syncWarmupOptions(event) {
   }
 
   const {low, high, firstRoot, lastRoot} = warmupSettings();
+  syncRecents();
+  const steps = select("steps");
+  steps.replaceChildren();
+  if (plan.value) {
+    const preview = practiceProgram(true);
+    select("warmup-chord-options").hidden = !preview?.harmony;
+    select("warmup-range-preview").textContent = preview
+      ? clock(preview.duration) + " · " + preview.steps.reduce((n,s)=>n+s.rounds,0) + " practice rounds"
+      : "Choose a range of at least " + (high-lastRoot) + " semitones.";
+    for (const [i,id] of plans[plan.value].slice(1).entries()) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = (i+1) + "  " + WARMUP_EXERCISES[id].name;
+      if (preview) {
+        const step = preview.steps[i];
+        const stats = document.createElement("small");
+        stats.textContent = clock(step.end-step.time) + " · " + step.keys + (step.keys===1 ? " key" : " keys") + " · " + step.rounds + (step.rounds===1 ? " round" : " rounds");
+        button.append(stats);
+      }
+      button.title = WARMUP_EXERCISES[id].hint;
+      button.onclick = () => {
+        if (warmup && warmup.program.steps) seekWarmup(warmup.program.steps[i].time);
+        else select("warmup-hint").textContent = button.title;
+      };
+      steps.append(button);
+    }
+    select("warmup-hint").textContent = "Select a step for instructions. During practice, select it to restart from its beginning.";
+    syncWarmupButtons();
+    return;
+  }
   const rounds = exercise.descendingRange ? lastRoot - firstRoot + 1 : 1 + 2 * (lastRoot - firstRoot);
   select("warmup-hint").textContent = exercise.hint;
   select("warmup-chord-options").hidden = !exercise.harmony;
   syncWarmupButtons();
-  const range = low === high ? noteName(low) : noteName(low) + "–" + noteName(high);
+  const range = lessonDrills[warmupExercise.value]
+    ? noteName(firstRoot) + "–" + noteName(lastRoot+exerciseSpan(exercise))
+    : low === high ? noteName(low) : noteName(low) + "–" + noteName(high);
   select("warmup-range-preview").textContent = rounds < 1
     ? "Choose a wider range for this exercise."
     : range + (rounds === 1 ? " · One round" : " · " + rounds + (exercise.descendingRange
@@ -1732,6 +2662,108 @@ async function renderGrandPiano(context, program, chorus = true) {
   return buffer;
 }
 
+// Build a small periodic waveform per pitch and vowel. Broad formants
+// shape a voiced harmonic source. No recorded singer or network calls.
+function exampleWave(pitch, vowel) {
+  const formants = {
+    ee:[290,2250,3000], eh:[530,1840,2600], ah:[760,1180,2550],
+    oh:[490,850,2450], oo:[330,760,2250], mm:[260,1100,2150], ay:[440,2050,2700],
+  };
+  const peaks = formants[vowel] || formants.ah;
+  const wave = new Float32Array(512);
+  const hz = pitchFrequency(pitch);
+  for (let h=1; h*hz<5200; h++) {
+    const f = h*hz;
+    let level = .15/h;
+    for (let k=0;k<3;k++) {
+      const distance = (f-peaks[k])/[95,130,165][k];
+      level += [1,.58,.28][k]/((1+distance*distance)*Math.sqrt(h));
+    }
+    for (let j=0;j<wave.length;j++) wave[j] += level*Math.sin(2*Math.PI*h*j/wave.length);
+  }
+  const peak = Math.max(...wave,-Math.min(...wave));
+  return wave.map(value=>value*.145/peak);
+}
+
+function singExample(buffer,line,origin) {
+  const rate = buffer.sampleRate;
+  const channels = Array.from({length:buffer.numberOfChannels},(_,i)=>buffer.getChannelData(i));
+  const cache = new Map();
+  function tone(pitch,sound) {
+    const key = pitch+sound;
+    if (!cache.has(key)) cache.set(key,exampleWave(pitch,sound));
+    return cache.get(key);
+  }
+  let phase=0, previous=null, lastPitch=0;
+  for (const [i,target] of line.targets.entries()) {
+    const cue = line.cues.find(c=>target.start>=c.start && target.start<c.end);
+    const word = (cue.text.match(/“([^”]+)”/)?.[1] ?? cue.text).toLowerCase();
+    const trill = word==="lip trill";
+    const vowel = ({wee:"ee",yoo:"oo",may:"ay",me:"ee",my:"ah",moon:"oo",
+      mah:"ah",mee:"ee",moh:"oh","lip trill":"oo"})[word] || word;
+    const onset = word.startsWith("m") ? "mm" : word==="wee" ? "oo" : word==="yoo" ? "ee" : null;
+    const wave = tone(target.pitch,vowel);
+    const initial = onset && (target.start===cue.start || word==="mah" || word==="may") ? tone(target.pitch,onset) : null;
+    const first = Math.round((target.start-origin)*rate);
+    const last = Math.round((target.end-origin)*rate);
+    const linked = i>0 && target.start-line.targets[i-1].end<.002;
+    const release = !line.targets[i+1] || line.targets[i+1].start-target.end>=.002;
+    const hz = pitchFrequency(target.pitch);
+    for (let j=first;j<last;j++) {
+      const t = (j-first)/rate;
+      const blend = Math.min(1,t/.045);
+      const f = linked ? lastPitch+(hz-lastPitch)*blend : hz;
+      phase = (phase+512*f/rate*(1+.004*Math.sin(32*j/rate)))%512;
+      const n = Math.floor(phase);
+      let value = wave[n];
+      if (initial) value += (initial[n]-value)*clamp((.115-t)/.06,0,1);
+      if (linked) value = previous[n]*(1-blend)+value*blend;
+      const env = Math.min(1,linked ? 1 : t/.035,release ? (last-j)/(.05*rate) : 1);
+      if (trill) value *= .6+.4*Math.sin(2*Math.PI*24*j/rate);
+      for (const channel of channels) channel[j] += value*env;
+    }
+    previous=wave;
+    lastPitch=hz;
+  }
+}
+
+// Encode groups of complete lines. Only a short piano buffer is resident
+// at once, while a single seekable WAV keeps playback and the graph aligned.
+async function lessonAudio(context,program,request) {
+  const rate=WARMUP_PIANO_RATE;
+  const parts=[];
+  let noteIndex=0, first=0, channelCount;
+  const lines=program.sections;
+  while (first<lines.length) {
+    if (request!==pendingWarmup) return null;
+    let next=first+1;
+    while (next<lines.length && lines[next].time-lines[first].time<30) next++;
+    const startFrame=Math.round(lines[first].time*rate);
+    const endFrame=Math.round((lines[next]?.time ?? program.duration)*rate);
+    const origin=startFrame/rate;
+    const notes=[];
+    while (noteIndex<program.notes.length && program.notes[noteIndex].start<(lines[next]?.time ?? Infinity)) {
+      const note=program.notes[noteIndex++];
+      notes.push({...note,start:note.start-origin});
+    }
+    const duration=(endFrame-startFrame-.25)/rate;
+    const b=await renderGrandPiano(context,{notes,duration},!!program.harmony);
+    channelCount=b.numberOfChannels;
+    for (let i=first;i<next;i++) if (lines[i].voice) singExample(b,lines[i],origin);
+    const channels=Array.from({length:b.numberOfChannels},(_,i)=>b.getChannelData(i));
+    parts.push(pcmWave(channels,rate,null,Number(warmupVolume.max)/100).slice(44));
+    first=next;
+    if (request===pendingWarmup) warmupPlay.textContent="Cancel · Preparing "+Math.round(first/lines.length*100)+"%";
+    await new Promise(resolve=>setTimeout(resolve,0));
+  }
+  const empty = Array.from({length:channelCount},()=>new Float32Array(0));
+  const header = new DataView(await pcmWave(empty,rate,null).arrayBuffer());
+  const bytes=parts.reduce((sum,p)=>sum+p.size,0);
+  header.setUint32(4,bytes+36,true);
+  header.setUint32(40,bytes,true);
+  return new Blob([header,...parts],{type:"audio/wav"});
+}
+
 function applySyncDelay(type, median, measurements) {
   warmupShadowDelay.value = String(Math.round(median / 25) * 25);
   showShadowDelay();
@@ -1820,7 +2852,7 @@ function startSungSync() {
     select("sync-result").textContent = "Raise the piano volume before singing along.";
     return;
   }
-  const sections = warmup.program.sections;
+  const sections = warmup.program.sections.filter(s=>!s.demo);
   const current = sections.findLastIndex(section => section.time <= warmup.position);
   const first = clamp(current, 0, Math.max(0, sections.length - 3));
   const lines = Array.from({length: 3}, (_, i) => sections[(first + i) % sections.length]);
@@ -1967,7 +2999,8 @@ function showWarmupPosition() {
     warmupClock.textContent = label;
     warmupSeek.setAttribute("aria-valuetext", label);
   }
-  const message = micPaused() ? "Microphone paused." : warmupStatus();
+  const phase = warmupStatus();
+  const message = micPaused() ? "Microphone paused." : phase;
   const status = select("status");
   if (status.textContent !== message) status.textContent = message;
 }
@@ -1977,23 +3010,62 @@ function warmupStatus() {
   const sections = warmup.program.sections;
   const index = Math.max(0, sections.findLastIndex(section => section.time <= elapsed));
   const section = sections[index];
+  warmup.section=section;
+  if (section.step) {
+    const demo = section.demo;
+    warmup.listening = demo;
+    const step = section.step;
+    const direction = section.direction>0 ? "↑" : section.direction<0 ? "↓" : "";
+    const phaseText = demo ? (elapsed>=section.end ? "Your turn in "+Math.ceil(step.practice-elapsed)+" s" : "Listen first")
+      : "Sing · "+section.round+"/"+step.rounds+" "+direction;
+    if (select("phase").textContent!==phaseText) select("phase").textContent=phaseText;
+    select("coach").toggleAttribute("data-sing",!demo);
+    select("your-turn").hidden=!demo;
+    select("listen-again").hidden=step.practice===step.time;
+    const {index:i,exercise} = section.step;
+    const steps = warmup.program.steps;
+    const next = steps[i+1];
+    const label = (steps.length>1 ? (i+1) + "/" + steps.length + " · " : "") + exercise.name +
+      (demo ? " · " + exercise.hint : next ? "   ›   " + next.exercise.name : "");
+    if (select("practice-now").textContent !== label) {
+      select("practice-now").textContent = label;
+      select("warmup-hint").textContent = exercise.hint;
+      Array.from(select("steps").children).forEach((button,j) => {
+        if (i === j) button.setAttribute("aria-current","step");
+        else button.removeAttribute("aria-current");
+      });
+    }
+  }
   const ready = elapsed < section.phrase;
   const phase = ready ? "Get ready" : section.cues.find(cue => elapsed >= cue.start && elapsed < cue.end)?.text ?? "Breathe";
   const guidePitch = warmup.showGuidePitch ? timedPitch(warmup.program.trace, elapsed) : NaN;
   const target = ready ? section.firstPitch : Number.isFinite(guidePitch) ? guidePitch : section.root;
   const count = sungSync ? "Line " + (sungSync.delays.length + 1) + "/3 · " : "";
-  return count + phase + " · " + noteName(target) + " · " + (index + 1) + " of " + sections.length;
+  return count + phase + " · " + noteName(target) + (section.step ? "" : " · " + (index+1) + " of " + sections.length);
 }
 
 function syncWarmupButtons() {
   const playing = Boolean(warmup || preparingWarmup);
   const {firstRoot, lastRoot} = warmupSettings();
+  select("auto-record").disabled=playing;
   warmupPlay.disabled = !playing && (micStarting || micPaused() || Boolean(take) || lastRoot < firstRoot);
   warmupPlay.toggleAttribute("data-playing", playing);
-  warmupPlay.textContent = warmup ? "Stop exercise" : preparingWarmup ? "Cancel start" : "Start exercise";
+  const kind = plan.value ? "routine" : "exercise";
+  warmupPlay.textContent = warmup ? "Stop " + kind : preparingWarmup ? "Cancel start" : "Start " + kind;
+  select("practice-now").hidden = !warmup?.program.steps;
+  select("coach").hidden = !warmup?.program.steps;
   select("sing-sync").disabled = !warmup || micPaused() || Boolean(syncTest);
   select("measure-sync").disabled = !warmup || micPaused() || Boolean(sungSync);
 }
+
+function jumpToExample(sing) {
+  if (!warmup?.program.steps) return;
+  const steps=warmup.program.steps;
+  const step=steps.findLast(s=>s.time<=warmupGuideTime()) ?? steps[0];
+  seekWarmup(sing ? step.practice : step.time);
+}
+select("listen-again").onclick=()=>jumpToExample(false);
+select("your-turn").onclick=()=>jumpToExample(true);
 
 async function startWarmup() {
   if (warmupPanel.hidden) return;
@@ -2010,12 +3082,18 @@ async function startWarmup() {
   const chordHits = Number(warmupChordHits.value);
   const activeMic = mic;
   const {context} = activeMic;
-  const program = warmupProgram(
-    exercise, firstRoot, lastRoot - firstRoot + 1, bpm, chordHits
+  const guided = plan.value || select("example").value!=="off";
+  const program = guided ? practiceProgram() : warmupProgram(
+    exercise,firstRoot,lastRoot-firstRoot+1,bpm,chordHits
   );
-  let buffer;
+  let wave;
   try {
-    buffer = await renderGrandPiano(context, program, Boolean(exercise.harmony));
+    if (select("auto-record").checked) {
+      try { await prepareRecorder(activeMic); }
+      catch { reviewNotice("Automatic recording unavailable. Use Record take instead."); }
+    }
+    wave = await lessonAudio(context,program,request);
+    if (!wave) return;
   } catch (error) {
     if (mic === activeMic && request === pendingWarmup) {
       preparingWarmup = false;
@@ -2028,7 +3106,7 @@ async function startWarmup() {
   }
   if (mic !== activeMic || tunerOpen || request !== pendingWarmup) return;
   let position = 0;
-  if (warmup?.exercise === exercise && warmup.firstRoot === firstRoot && warmup.lastRoot === lastRoot) {
+  if (!plan.value && warmup?.exercise === exercise && warmup.firstRoot === firstRoot && warmup.lastRoot === lastRoot) {
     position = warmup.player.currentTime * warmup.bpm / bpm;
   }
   if (warmup) {
@@ -2037,20 +3115,26 @@ async function startWarmup() {
     liveVoiced = false;
   }
   preparingWarmup = false;
-  const channels = Array.from({length: buffer.numberOfChannels}, (_, channel) => buffer.getChannelData(channel));
+
   select("sync-result").textContent = "Sing three lines with the piano. For the speaker test, hold the mic by a speaker or earcup.";
   const maxVolume = Number(warmupVolume.max);
-  const url = URL.createObjectURL(pcmWave(channels, buffer.sampleRate, null, maxVolume / 100));
+  const url = URL.createObjectURL(wave);
   const player = new Audio(url);
   player.volume = warmupVolume.valueAsNumber / maxVolume;
-  const session = {program, exercise, bpm, firstRoot, lastRoot, showGuidePitch: Boolean(exercise.harmony || exercise.showGuidePitch), player, url};
+  const session = {program, exercise, bpm, firstRoot, lastRoot, showGuidePitch: true, player, url};
   warmup = session;
+  select("review-latest").hidden=true;
+  reviewNotice("");
+  if (select("auto-record").checked) {
+    try { beginReview(session,activeMic); }
+    catch { reviewNotice("Automatic recording unavailable. Use Record take instead."); }
+  }
   player.addEventListener("ended", () => {
     if (warmup !== session || preparingWarmup) return;
     if (sungSync) finishSungLine();
     else {
       stopWarmup();
-      select("status").textContent = "Exercise finished.";
+      select("status").textContent = session.program.steps?.length>1 ? "Routine complete." : "Exercise finished.";
     }
   });
   player.addEventListener("error", () => {
@@ -2062,7 +3146,7 @@ async function startWarmup() {
     appVersion: document.querySelector(".app-version").textContent,
     browser: navigator.userAgent,
     warmup: {
-      exercise: exercise.name,
+      exercise: plans[plan.value]?.[0] ?? exercise.name,
       bpm, chordHits,
       range: [noteName(lowest), noteName(highest)],
       duration: program.duration,
@@ -2072,7 +3156,7 @@ async function startWarmup() {
     audio: {
       sampleRate: context.sampleRate,
       playbackClock: "HTMLMediaElement.currentTime",
-      playbackSampleRate: buffer.sampleRate,
+      playbackSampleRate: WARMUP_PIANO_RATE,
       inputBaseLatency: context.baseLatency ?? null,
       reportedInputLatency: activeMic.inputLatency,
       pitchWindowCenterDelay: CAPTURE_DELAY,
@@ -2084,7 +3168,12 @@ async function startWarmup() {
   warmupSeek.max = program.duration;
   seekWarmup(position);
   const [low, high] = pitchRange;
-  if (lowest < low || highest > high) {
+  if (pitchRange === RANGES.standard && highest-lowest < 28) {
+    // Give small intervals room on phones without overriding manual zoom.
+    session.previousRange = pitchRange;
+    setPitchRange(lowest-3, Math.max(12, highest-lowest+6));
+    session.autoRange = pitchRange;
+  } else if (lowest < low || highest > high) {
     const span = Math.max(high - low, highest - lowest + 4);
     setPitchRange(Math.min(lowest - 2, highest + 2 - span), span);
   }
@@ -2111,6 +3200,8 @@ function seekWarmup(position, singingTestSeek = false) {
   const session = warmup;
   const {player} = session;
   const offset = clamp(position, 0, Math.max(0, session.program.duration - .08));
+  pauseReview(session);
+  if (session.recording) session.recording.lastSection=null;
   const restarting = session.offset !== undefined;
   if (sungSync && !singingTestSeek) endSungSync("Singing test cancelled.", false);
   if (syncTest) endSyncTest("Measurement cancelled.", false);
@@ -2139,8 +3230,15 @@ function stopWarmup() {
   if (syncTest) endSyncTest("Measurement cancelled.", false);
   if (sungSync) endSungSync("Singing test cancelled.", false);
   rememberWarmupEvent("stop");
+  endReview(warmup);
   const {player, url} = warmup;
+  if (pitchRange === warmup.autoRange) {
+    pitchRange = warmup.previousRange;
+    rangeSelect.value = "standard";
+  }
   warmup = null;
+  select("practice-now").textContent = "";
+  if (plan.value) syncWarmupOptions();
   warmupScrub = null;
   player.pause();
   player.removeAttribute("src");
@@ -2312,6 +3410,7 @@ function draw() {
   paint.clearRect(0, 0, width, height);
 
   const fileTimeline = usesTrack();
+  const review=fileTimeline && fromFile.review;
   const shadowVisible = !warmup && showsShadow();
   const timedMatch = shadowVisible && matchTiming;
   const centerMic = mode === "mic" && !warmup && !shadowVisible;
@@ -2333,7 +3432,7 @@ function draw() {
       Math.max(warmup.graphStart, warmupTime - span * .35) :
       centerMic ? currentTime - span / 2 : Math.max(liveOrigin, currentTime - span);
   const end = start + span;
-  const left = 50, right = width - 19, top = 15, bottom = height - 31;
+  const left = 50, right = width - 19, top = warmup || review ? 46 : 15, bottom = height - 31;
   const [low, high] = pitchRange;
   const pitch = currentPitch();
   const snapped = Math.round(pitch);
@@ -2427,7 +3526,36 @@ function draw() {
       }
     });
   }
+  if (fileTimeline && loopA !== null) {
+    const a = x(loopA);
+    paint.fillStyle = "#e6bf81";
+    paint.fillRect(a,top,2,bottom-top);
+    if (loopB !== null) {
+      paint.fillRect(x(loopB),top,2,bottom-top);
+      paint.fillStyle = "rgba(230,191,129,.10)";
+      paint.fillRect(a,top,x(loopB)-a,bottom-top);
+    }
+  }
   const liveColor = "#9af0cb";
+  if (review) {
+    // A wide, quiet target remains visible even on a perfectly matched note.
+    const leftIndex=Math.max(0,firstAtOrAfter(fromFile.guide,start)-1);
+    const rightIndex=firstAtOrAfter(fromFile.guide,end);
+    paint.fillStyle="rgba(166,187,218,.19)";
+    for (let i=leftIndex;i<rightIndex && i+1<fromFile.guide.length;i++) {
+      const t=fromFile.guide[i],next=fromFile.guide[i+1];
+      if (!Number.isFinite(t.pitch) || next.time-t.time>.12) continue;
+      const half=Math.max(3,rowHeight/2);
+      paint.fillRect(Math.round(x(t.time)),y(t.pitch)-half,Math.round(x(next.time))-Math.round(x(t.time)),2*half);
+    }
+    drawTimed(fromFile.guide,"#a1aec4");
+    const goal=timedPitch(fromFile.guide,currentTime);
+    const cents=Math.round((pitch-goal)*100);
+    const delta=Number.isFinite(cents) ? noteName(Math.round(goal))+" · "+(cents>0 ? "+" : "")+cents+"¢" : Number.isFinite(goal) ? noteName(Math.round(goal))+" · —" : "Rest";
+    if (select("review-delta").textContent!==delta) select("review-delta").textContent=delta;
+    const round=review.rounds.findLastIndex(r=>r.time<=currentTime);
+    if (round>=0 && select("review-round").selectedIndex!==round) select("review-round").selectedIndex=round;
+  }
   if (fileTimeline && fromFile.trace) {
     drawTimed(fromFile.trace, liveColor);
   } else if (fileTimeline && fromFile.pitches) {
@@ -2475,6 +3603,30 @@ function draw() {
   }
   paint.restore();
 
+  if (warmup || review) {
+    const offset = review ? 0 : warmup.graphStart + warmupShadowDelay.valueAsNumber / 1000;
+    const cueTime = review ? currentTime : warmupGuideTime();
+    paint.save();
+    paint.font = "bold 14px system-ui";
+    paint.textAlign = "center";
+    for (const section of review ? [{time:0,end:duration,cues:fromFile.cues}] : warmup.program.sections) {
+      if (section.time + offset > end) break;
+      if (section.end + offset < start) continue;
+      for (const cue of section.cues) {
+        const a = Math.max(left,x(offset + cue.start));
+        const b = Math.min(right,x(offset + cue.end));
+        if (b-a < 3) continue;
+        const active = cue.start <= cueTime && cueTime < cue.end;
+        const label = cue.text.match(/“([^”]+)”/)?.[1] ?? cue.text;
+        paint.fillStyle = active ? "#8de5bf" : "#30455d";
+        paint.fillRect(a+1,5,b-a-2,25);
+        paint.fillStyle = active ? "#102821" : "#edf5ff";
+        if (b-a >= 11) paint.fillText(label,(a+b)/2,17.5,b-a-4);
+      }
+    }
+    paint.restore();
+  }
+
   const frequency = pitchFrequency(pitch);
   const cents = Math.round((pitch - snapped) * 100);
   select("note").textContent = Number.isFinite(pitch) ? noteName(snapped) : "—";
@@ -2482,6 +3634,7 @@ function draw() {
 }
 
 function animate(now) {
+  checkLoop();
   if (now - lastFrame >= 26) {
     lastFrame = now;
     const listening = mic && !micPaused();
@@ -2508,7 +3661,12 @@ function animate(now) {
       select("level").value = clamp(1 + 20 * Math.log10(rms || .0001) / 60, 0, 1);
       const time = warmup ? liveTime - CAPTURE_DELAY - mic.inputLatency : liveTime;
       const point = {time, pitch};
-      const plot = !warmup || (playing && time >= warmup.graphStart + warmup.offset);
+      if (warmup?.recording) {
+        recordReviewFrame(warmup,playing,pitch);
+        const state=warmup.recording.start===null ? "Rec paused" : "Rec "+clock(warmup.recording.frames/TAKE_SAMPLE_RATE);
+        if (select("record-light").textContent!==state) select("record-light").textContent=state;
+      }
+      const plot = !warmup || (playing && (!warmup.listening || !!sungSync) && time >= warmup.graphStart + warmup.offset);
       if (player) {
         const frames = warmupDiagnostic.frames;
         if (frames.length >= 2400) frames.shift();
@@ -2613,6 +3771,11 @@ warmupToggle.addEventListener("click", () => {
   syncStatus();
 });
 select("warmup-form").addEventListener("change", event => {
+  if (event.target === plan || event.target === select("example") || plan.value) {
+    stopWarmup();
+    syncWarmupOptions(event);
+    return;
+  }
   syncWarmupOptions(event);
   if (micStarting || (!warmup && !preparingWarmup)) return;
   clearTimeout(warmupChangeTimer);
@@ -2867,7 +4030,7 @@ canvas.addEventListener("lostpointercapture", () => {
   canvas.removeAttribute("data-panning");
 });
 window.addEventListener("beforeunload", event => {
-  if (take || savedTake?.unsaved) {
+  if (take || savedTake?.unsaved || warmup?.recording?.frames || savingReviews || temporaryAudio.size) {
     event.preventDefault();
     event.returnValue = true;
   }
