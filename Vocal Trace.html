@@ -278,7 +278,10 @@ dialog h2 { color: var(--heading); margin: 0 0 .95rem; font-size: 1.32rem; lette
   .tuner-options label { flex-basis: 8rem; }
 }
 
-#lesson-info a { color:var(--accent); }
+#lesson-info { font-size:.8rem; line-height:1.45; }
+#lesson-info :is(a,summary) { color:var(--accent); cursor:pointer; }
+#lesson-info details div { max-height:10rem; overflow:auto; }
+#lesson-info details a { display:block; padding:.45rem 0; text-underline-offset:3px; }
 #steps { display:grid; gap:.3rem; }
 #steps button { text-align:left; font-size:.81rem; white-space:normal; }
 #steps button[aria-current] { color:#bdf7df; background:#193334; border-color:#64cfab; }
@@ -547,7 +550,7 @@ main[data-review] .transport {padding:.4rem .8rem}
     <form id="warmup-form">
       <label class="full-width">Practice <select id="plan"><option value="">Single exercise</option></select></label>
       <label class="full-width">Exercise <select id="warmup-pattern"></select></label>
-      <p id="lesson-info" hidden>PitchTrace adaptation · <a id="lesson-link" target="_blank" rel="noopener noreferrer">Jeff Rolka lesson ↗</a></p>
+      <div id="lesson-info" class="full-width" hidden></div>
       <label class="full-width">Example before each exercise
         <select id="example"><option value="voice">Synth voice + piano</option><option value="piano">Piano only</option><option value="off">Off</option></select>
       </label>
@@ -2424,17 +2427,82 @@ function practiceProgram(preview = false) {
 }
 
 
+const lessonTitles = {
+  "fjmYGIqZ1dU": "Singing Warm Up - Full Range Baritone",
+  "qJJJ1HxD49c": "Singing Warm Up - Baritone Full Range",
+  "qqx_mDs1Knk": "Full Range Singing Warm Up - Baritone",
+  "6VZP7yCoMeE": "Baritone Rock Singing Warm Up",
+  "KLpD-wRD9YI": "Ultimate Baritone Singing Warm Up",
+  "XE4jQ_ji2K0": "Gentle Singing Warm Up - Baritone - August 2020",
+  "JRk_CAJDJH8": "Singing Warm Up - Sing Along - Basic Technique - Baritone",
+  "I5M-0Z_CW-c": "Hold That Note! Sustained Singing Exercise - Baritone",
+  "iKpcu9niIQo": "Daily Singing Warm Up - September 2021 - Baritone",
+  "cCuSnm4kdmk": "Daily Singing Warm Up - Baritone - Nov 2020",
+  "TwiO_uVLbHk": "Daily Singing Warm Up - Baritone Range",
+  "gFjyr1bo8SM": "Singing Warm Up - Baritone - Extended Range",
+  "bcfs85dqbss": "Singing Warm Up - How to Improve Your Tone - Baritone Range",
+  "Z0ibvlCwNA8": "Baritenor Rock Singing Warm Up",
+  "iFJv8Hi9v3g": "Daily Singing Warm Up - Baritenor Full Range",
+  "05OZpAOCtCY": "Smooth Singing Warm Up - Baritenor",
+  "15PHeKUKM4E": "Ultimate Baritenor Singing Warm Up",
+  "qdyAyJXRZbk": "Gentle Singing Warm Up - Baritenor",
+  "5AT90z9QeM4": "Baritenor Singing Warm Up - Full Range - Comprehensive",
+  "kyE1Fa67hRE": "Full Range Singing Warm Up - Baritenor",
+  "W2C2G20YUdA": "Basic Singing Warm Up - Tenor - Baritenor - Baritone",
+  "HZTGeqaU9bc": "Singing Warm Up - Tenor Full Range",
+  "uHH7EumbqyQ": "Singing Warm Up - Full Tenor Range",
+  "vcOF3H5aIVw": "Daily Singing Warm Up - September 2021 - Tenor",
+  "nIbRw3uJhwU": "Hold That Note! Sustained Singing Exercise - Tenor",
+  "nw7yNmmJH1c": "Tenor Rock Singing Warm Up",
+  "b0jn7uCnLZQ": "Singing Warm Up - Tenor Range",
+  "HRF9vB8lauM": "Singing Warm Up - Vowel Alignment - Bass Baritone Range",
+  "-Ox1h16GG-s": "Free Voice Lesson Interval Study: Thirds for High Male Voices"
+};
+
+function showLessonCredits() {
+  const box = select("lesson-info");
+  const sources = lessons[plan.value] ? [plan.value] : Object.keys(lessons).filter(id =>
+    !plan.value && plans[id].slice(1).includes(warmupExercise.value));
+  const key = sources.join(",");
+  if (box.dataset.sources === key) return;
+  box.dataset.sources = key;
+  box.replaceChildren();
+  box.hidden = !sources.length;
+  if (!sources.length) return;
+
+  const multiple = sources.length > 1;
+  let list = box;
+  if (multiple) {
+    const details = document.createElement("details");
+    const summary = document.createElement("summary");
+    summary.textContent = `Jeff Rolka · ${sources.length} related YouTube lessons`;
+    list = document.createElement("div");
+    details.append(summary, list);
+    box.append(details);
+  }
+  for (const id of sources) {
+    const link = document.createElement("a");
+    link.href = "https://www.youtube.com/watch?v=" + id;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.title = lessonTitles[id] || plans[id][0];
+    link.textContent = multiple ? link.title + " ↗" : "Jeff Rolka on YouTube ↗";
+    if (!multiple) {
+      link.id = "lesson-link";
+      box.append(plan.value ? "Adapted from " : "Related lesson · ");
+    }
+    list.append(link);
+  }
+}
+
 function syncWarmupOptions(event) {
   const changed = event?.target;
   const exercise = WARMUP_EXERCISES[warmupExercise.value];
   const lesson = lessons[plan.value];
   select("coverage").options[1].textContent = plan.value==="fjmYGIqZ1dU" ? "Full range · fixed chord finale" : "Every key in range";
   select("coverage-label").hidden = !plan.value;
-  select("lesson-info").hidden = !lesson;
-  if (lesson) {
-    select("lesson-link").href = "https://www.youtube.com/watch?v=" + plan.value;
-    if (changed === plan) warmupVoice.value = lesson[0];
-  }
+  showLessonCredits();
+  if (lesson && changed === plan) warmupVoice.value = lesson[0];
   warmupExercise.parentElement.hidden = !!plan.value;
   if (changed === plan || changed === warmupExercise) {
     if (!plan.value && exercise.descendingRange && warmupVoice.value === "custom") warmupVoice.value = "Baritone";
